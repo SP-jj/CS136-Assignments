@@ -1,0 +1,67 @@
+A7Q2: What are the runtimes of the following code? Show your work (justify your answer)
+----------------------------------------------------------------------
+a)
+
+void translate(char *str) {
+  for (int i = 0; str[i] != '\0'; ++i) {
+    if (str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u') {
+      str[i] = 'a';
+    }
+  }
+}
+ANS: O(len),   where len is the length of str
+JUSTIFICATION: Loop: Sum[i=0..i=len-1] O(1) = O(len)
+----------------------------------------------------------------------
+
+b)
+
+int count(char *str, int start, int end, char c) {
+  int length = end - start + 1;
+  int mid = start + (length - 1) / 2;
+  int this = (str[mid] == c);
+
+  if (length == 1) {
+    return this;
+  }
+  
+  return this + count(str, start, mid - 1, c) + count(str, mid + 1, end, c);
+}
+ANS: O(n^2), where n = end - start + 1
+JUSTIFICATION: Fits the recurence relation T(n) = O(1) + T(n-1) + T(n-1) = O(n^2) from
+        the table in the course notes. 
+		Since the base case is when length=1, and the length gets shorter by 1 with each
+		of the 2 recursive calls, both calls are 1 step closer to the base case. Hence,
+		they have a time of T(n-1)
+----------------------------------------------------------------------
+
+c)
+
+void magic(char *str1, char *str2) {
+  for (int i = 0; str1[i] != '\0'; ++i) {
+    int length = strlen(str2);
+    for (int j = 0; j < length; ++j) {
+      if (str1[i] == str2[j]) {
+        str2[j] = '*';
+      }
+    }
+    printf("%s\n", str2);
+  }
+}
+ANS: O(strlen1 * strlen2), where strlen1 is the length of str1 & strlen2 is the length of str2
+JUSTIFICATION: Inner loop: Sum[j=0..j=strlen2-1] O(1) = O(strlen2)
+               Outer loop: Sum[i=0..i=strlen1-1] O(strlen2) + O(strlen2) 
+			                     = O(strlen1 * strlen2 * 2) = O(strlen1 * strlen2)
+----------------------------------------------------------------------
+
+d)
+
+void magic(int n) {
+  for (int i = 1; i < n; i *= 4) {
+    for (int j = 0; j < n; ++j) {
+      printf("*");
+    }
+  }
+}
+ANS: O(n^2)
+JUSTIFICATION: Inner loop: Sum[j=0..j=n-1] O(1) = O(n)
+               Outer loop: Sum[i=1..i=n/4-1] O(n) = O(n/4 * n) = O(n^2)
